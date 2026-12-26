@@ -1,10 +1,10 @@
-# Environment workflow
+# Scene Design & Implementation
 
 ## 1. Shared guidance
 
 ### 1.1 Choose the task
 
-Use confirmed project context. Design can run from supplied information alone. For repository work follow [AGENTS.md](../AGENTS.md), including its Unity Editor rule. Read only the row's sections needed now. Add individual branches from 4 when their conditions matter.
+Use this guide for scenes of any scale, from a puzzle board to a traversable level. Use confirmed project context. Design can run from supplied information alone. For repository work follow [AGENTS.md](../AGENTS.md), including its Unity Editor rule. Read only the row's sections needed now. Add individual branches from 4 when their conditions matter.
 
 | Request | Read next |
 | --- | --- |
@@ -16,7 +16,9 @@ Use confirmed project context. Design can run from supplied information alone. F
 | Update status or hand off existing work | 1.3 |
 | Independent study or experiment | Only the matching subsection of 4 |
 
-Retrieve and maintain shared spatial constraints, scene ownership and catalog or baseline links through `.ai-dev-playbook/context/ENVIRONMENT_CONTEXT.md` under the knowledge rules in AGENTS.md. Use the named scene record for its brief, layout, exceptions and evidence. Save confirmed discoveries at their applicable level before handoff.
+Under `.ai-dev-playbook/`, keep shared spatial rules, ownership and catalog links in `context/SCENE_CONTEXT.md`. Use the named scene record for its brief, layout, exceptions and evidence. Default to `tasks/SCENE/<scene-slug>.md`. Save confirmed discoveries at their applicable level before handoff.
+
+For older projects, if a scene context or named task is missing, check its former path (`context/ENVIRONMENT_CONTEXT.md` or the matching record in `tasks/ENVIRONMENT/`). Reuse existing records in place.
 
 Branches can combine. Choose by camera access (4.1 fixed, 4.2 directed, 4.3 free), behavior (4.4 interactive or changing), or production need (4.5 assets, 4.6 generation, 4.7 feasibility, 4.8 performance). Load just the relevant reference, catalog entries, build instructions or historical evidence. A UI overlay may constrain the scene. Open the UI guide only for actual UI work.
 
@@ -83,7 +85,7 @@ For review alone, use the supplied criteria and current evidence. Report gaps an
 
 ### 4.1 Fixed position or limited movement
 
-Bound actual eye positions, head motion, recentering, zoom and viewing angles. Review all reachable directions, including behind and above when visible. Check foreground comfort, stereo if applicable and overlay clearance. Test viewpoint-dependent shortcuts at the extremes. Revisit them if movement expands.
+Frame the playable area at supported aspect ratios and zoom limits. Check that important objects remain distinguishable and reachable at the edges of the view. For head tracking, include eye positions, head motion, recentering, comfort and stereo where applicable. Check every visible direction and revisit framing if movement expands.
 
 ### 4.2 Directed path or cinematic
 
@@ -95,7 +97,7 @@ Sample reachable extremes, reverse approaches, elevation changes, alternate came
 
 ### 4.4 Interaction and changing states
 
-Map states that change visibility, traversal or ownership. Exercise relevant combinations such as open doors, destruction, AI routes, lighting variants, multiplayer views and restoration after reload. Check transitions as well as endpoints.
+Check what players can see and reach before, during and after an interaction. For a disc puzzle, compare a full stack, a selected disc and a move between pegs. Check that the destination and selection stay visible throughout the move. Use gameplay rules to choose valid states. For larger scenes, consider doors, destruction, AI routes, lighting variants, multiplayer views and restoration after reload as applicable.
 
 ### 4.5 Asset exploration
 

@@ -13,10 +13,10 @@ Instead of re-explaining repository rules and project setup at the start of ever
 | Level | Where to look | When to read | Examples |
 |---|---|---|---|
 | Project | `PROJECT_PROFILE.md` above `## Validation Logs` | Every session | Target hardware and exclusions, movement model, Git setup |
-| Domain | `context/<DOMAIN>_CONTEXT.md` | Only for the relevant workflow | `UI` component rules, `GIT` commit conventions, `ENVIRONMENT` clearance rules |
+| Domain | `context/<DOMAIN>_CONTEXT.md` | Only for the relevant workflow | `UI` component rules, `GIT` commit conventions, `SCENE` clearance rules |
 | Task | Existing project document or `tasks/<DOMAIN>/<task-slug>.md` | Only for the named work | Screen brief, issue handoff, scene layout and test evidence |
 
-Check these sources before asking for missing information. During authorized edits, save each confirmed answer once at the level where it applies. Create domain and task records only as needed. Link existing records from the domain file when they live elsewhere. For example, if every scene uses stationary viewing, record that in the profile. Keep shared sightline rules in the environment context and the viewpoint for one forest in its scene brief. During read-only work, flag any unsaved decisions.
+Check these sources before asking for missing information. During authorized edits, save each confirmed answer once at the level where it applies. Create domain and task records only as needed. Link existing records from the domain file when they live elsewhere. For example, if every scene uses stationary viewing, record that in the profile. Keep shared sightline rules in the scene context and the viewpoint for one forest in its scene brief. During read-only work, flag any unsaved decisions.
 
 The profile’s setup summary has three fields.
 
@@ -32,7 +32,7 @@ Existing profiles are upgraded during their next setup review. Setup revision `3
 
 For UI work, [UI_WORKFLOW.md](.ai-dev-playbook/UI_WORKFLOW.md) connects two independent phases: visual design and technical implementation. Every UI implementation requires a detailed, approved design brief and a technical plan. Reuse existing approved designs and scope the brief and plan to the affected UI for targeted updates. Visual reference interpretation, asset preparation, specialized screen design and technical experimentation are selectable when relevant. The implementation phase can start from a brief prepared by any assistant.
 
-For scene and level work, [ENVIRONMENT_WORKFLOW.md](.ai-dev-playbook/ENVIRONMENT_WORKFLOW.md) starts with the experience, target platform and camera access. Design can end with a spatial proposal. Implementation can start from any approved brief and layout. Review and focused studies have their own entry points. Select only the relevant movement, interaction, asset, generation, feasibility or performance sections.
+[Scene Design & Implementation](.ai-dev-playbook/SCENE_WORKFLOW.md) covers small interactive scenes, levels and environments. Start with the experience, target platform and camera access. Design can end with a spatial proposal. Implementation can start from any approved brief and layout. Review and focused studies have their own entry points. Select only the relevant movement, interaction, asset, generation, feasibility or performance sections.
 
 ### Playbook flow
 
@@ -91,7 +91,7 @@ Record completeness from confirmed decisions and revision from reviewed requirem
 flowchart TD
     A["Read the profile, then relevant<br/>domain rules and task records"] --> G["Git conventions<br/>Read sections for the operation"]
     A --> U["UI workflow • section 1.1<br/>Choose design, implementation,<br/>review or optional work"]
-    A --> S["Environment workflow • section 1.1<br/>Select scene task and relevant branches"]
+    A --> S["Scene Design & Implementation<br/>Section 1.1<br/>Select scene task and relevant branches"]
     A --> P["Other work and routine inspection<br/>Use applicable project guidance"]
     S --> E
     G --> E{"Does this step need<br/>the Unity Editor?"}
@@ -115,11 +115,11 @@ UI implementation requires an approved detailed brief and technical plan. Design
 </details>
 
 <details>
-<summary>Environment design, implementation and review</summary>
+<summary>Scene Design &amp; Implementation</summary>
 
 ```mermaid
 flowchart TD
-    A["Environment workflow • section 1.1"] -->|"Design"| D["Discover purpose, platform,<br/>movement and camera access"]
+    A["Scene Design & Implementation<br/>Section 1.1"] -->|"Design"| D["Discover purpose, platform,<br/>movement and camera access"]
     D --> L["Explore references and spatial options"]
     L --> H["Design handoff or concept review"]
     H -->|"Approved for implementation"| B
@@ -136,7 +136,7 @@ flowchart TD
     class H,B,R,S route
 ```
 
-Use optional branches at any relevant step. Resume from the latest scene summary and revisit only decisions affected by the change.
+For a puzzle board with a fixed camera, combine fixed viewing and changing states to check whether each piece stays visible during a move. Resume from the latest scene summary and revisit only decisions affected by the change.
 
 </details>
 
@@ -151,7 +151,7 @@ Use optional branches at any relevant step. Resume from the latest scene summary
 | [PROJECT_PROFILE.template.md](.ai-dev-playbook/PROJECT_PROFILE.template.md) | Template for `.ai-dev-playbook/PROJECT_PROFILE.md`, including Unity tooling and Git validation logs. |
 | [GIT_CONVENTIONS.md](.ai-dev-playbook/GIT_CONVENTIONS.md) | Host-agnostic rules for branch naming, commit messages, PR (GitHub) / MR (GitLab) titles and descriptions, developer testing, merging, and cleanup. |
 | [UI_WORKFLOW.md](.ai-dev-playbook/UI_WORKFLOW.md) | Independent visual design and implementation phases, required design brief and plan, optional UI workflows, review and handoff. |
-| [ENVIRONMENT_WORKFLOW.md](.ai-dev-playbook/ENVIRONMENT_WORKFLOW.md) | Scene design, spatial planning, implementation, review and optional studies. |
+| [Scene Design & Implementation](.ai-dev-playbook/SCENE_WORKFLOW.md) | Scene design, spatial planning, implementation, review and optional studies. |
 | [setup/GIT_SETUP.md](.ai-dev-playbook/setup/GIT_SETUP.md) | Git decisions and focused repository validation. |
 | [setup/PLATFORM_SETUP.md](.ai-dev-playbook/setup/PLATFORM_SETUP.md) | Target platform, hardware, runtime, SDK, applicable engine/UI decisions and Unity tooling checks. |
 
@@ -170,6 +170,8 @@ Use optional branches at any relevant step. Resume from the latest scene summary
 Keep the project profile with the consuming project's repository. Keep it concise, with project decisions and exceptions above `## Validation Logs` and check history below. A successful check of an applicable policy is `Pass`, including an opt-out such as Git LFS being intentionally unused. Record `N/A` with a reason for wholly inapplicable decisions or checks.
 
 ### Upgrading an existing installation
+
+The scene guide replaces `ENVIRONMENT_WORKFLOW.md`. Existing `context/ENVIRONMENT_CONTEXT.md` and `tasks/ENVIRONMENT/` records still work. If you rename them to `context/SCENE_CONTEXT.md` and `tasks/SCENE/`, update their links and reconcile overlapping records first.
 
 Update the root `AGENTS.md` and copy the shared guides into `.ai-dev-playbook/`. Move the existing root `PROJECT_PROFILE.md` into that folder, preserving decisions and validation history. If both copies exist, reconcile them before updating either. Verify project-specific links after moving the profile. Once the new paths work, retire the old copies of the playbook guides and setup modules, preserving any unrelated project files.
 
