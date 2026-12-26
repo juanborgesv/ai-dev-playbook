@@ -219,4 +219,4 @@ This playbook is meant to evolve as your workflows mature:
 
 ## License
 
-TBD — see license recommendation (MIT recommended for public sharing).
+AI Dev Playbook is available under the [MIT License](LICENSE).
