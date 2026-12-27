@@ -22,6 +22,8 @@ Read only the applicable steps and references. For any task using visual referen
 
 Every UI implementation requires a detailed, approved design brief and a technical plan before editing implementation files. Reuse confirmed decisions and approvals. A design-only session ends with the requested concepts, decisions or brief. Begin implementation when authorized.
 
+For Unity-specific steps such as importing sprites, changing a uGUI prefab or editing a UI Toolkit template, also use [Unity Conventions, Section 1](UNITY_CONVENTIONS.md#1-choose-the-operation). Keep the UI brief, plan and rendered checks here. For example, check the scope of a button override in Unity and its focus states on the actual screen.
+
 Apply the knowledge rules in AGENTS.md. Retrieve and maintain shared tokens, components and interaction rules through `.ai-dev-playbook/context/UI_CONTEXT.md`. Use the named screen or feature record for its brief, approved exceptions, plan, assets and verification. Keep current decisions and progress at the top. When a user supplies missing details, update the appropriate record before handoff.
 
 ### 1.2 Design brief

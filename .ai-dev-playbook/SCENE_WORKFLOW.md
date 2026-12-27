@@ -16,6 +16,8 @@ Use this guide for scenes of any scale, from a puzzle board to a traversable lev
 | Update status or hand off existing work | 1.3 |
 | Independent study or experiment | Only the matching subsection of 4 |
 
+For Unity-specific steps such as placing prefab instances, adjusting materials or integrating scene loading, also use [Unity Conventions, Section 1](UNITY_CONVENTIONS.md#1-choose-the-operation). Keep the scene brief, layout and spatial checks here. For example, verify a local override survives reload and recheck the sightline from the approved camera.
+
 Under `.ai-dev-playbook/`, keep shared spatial rules, ownership and catalog links in `context/SCENE_CONTEXT.md`. Use the named scene record for its brief, layout, exceptions and evidence. Default to `tasks/SCENE/<scene-slug>.md`. Save confirmed discoveries at their applicable level before handoff.
 
 For older projects, if a scene context or named task is missing, check its former path (`context/ENVIRONMENT_CONTEXT.md` or the matching record in `tasks/ENVIRONMENT/`). Reuse existing records in place.

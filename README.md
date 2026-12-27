@@ -30,6 +30,8 @@ When setup is needed, the assistant opens [SETUP_PLAYBOOK.md](.ai-dev-playbook/S
 
 Existing profiles are upgraded during their next setup review. Setup revision `3` adds checks for the Unity CLI and Pipeline package, and includes the earlier correction to legacy LFS-policy and repository-conventions rows marked `N/A` for opted-out features. It preserves confirmed decisions and other still-valid checks. Unity tooling checks apply only to Unity projects. The live Editor connection is checked before Editor operations because local access can change between sessions. When changing setup decisions or validation results manually, follow the summary invalidation rules in [SETUP_PLAYBOOK.md](.ai-dev-playbook/SETUP_PLAYBOOK.md).
 
+For Unity work, [Unity Conventions](.ai-dev-playbook/UNITY_CONVENTIONS.md) helps choose where an asset belongs, which prefab or instance to edit and how to verify the result. Follow existing project organization. New projects default to `Assets/Content/` for project-owned assets. Consult the optional Addressables workflow when evaluating it or working on content it manages.
+
 For UI work, [UI_WORKFLOW.md](.ai-dev-playbook/UI_WORKFLOW.md) connects two independent phases: visual design and technical implementation. Every UI implementation requires a detailed, approved design brief and a technical plan. Reuse existing approved designs and scope the brief and plan to the affected UI for targeted updates. Visual reference interpretation, asset preparation, specialized screen design and technical experimentation are selectable when relevant. The implementation phase can start from a brief prepared by any assistant.
 
 [Scene Design & Implementation](.ai-dev-playbook/SCENE_WORKFLOW.md) covers small interactive scenes, levels and environments. Start with the experience, target platform and camera access. Design can end with a spatial proposal. Implementation can start from any approved brief and layout. Review and focused studies have their own entry points. Select only the relevant movement, interaction, asset, generation, feasibility or performance sections.
@@ -92,6 +94,10 @@ flowchart TD
     A["Read the profile, then relevant<br/>domain rules and task records"] --> G["Git conventions<br/>Read sections for the operation"]
     A --> U["UI workflow • section 1.1<br/>Choose design, implementation,<br/>review or optional work"]
     A --> S["Scene Design & Implementation<br/>Section 1.1<br/>Select scene task and relevant branches"]
+    A --> T["Unity conventions • section 1<br/>Select the affected operations"]
+    U -->|"Unity-specific step"| T
+    S -->|"Unity-specific step"| T
+    T --> E
     A --> P["Other work and routine inspection<br/>Use applicable project guidance"]
     S --> E
     G --> E{"Does this step need<br/>the Unity Editor?"}
@@ -150,13 +156,11 @@ For a puzzle board with a fixed camera, combine fixed viewing and changing state
 | [SETUP_PLAYBOOK.md](.ai-dev-playbook/SETUP_PLAYBOOK.md) | Setup checklist: checks/creates `.ai-dev-playbook/PROJECT_PROFILE.md`, resolves applicable platform and Git decisions, validates the repository with a 6-month policy, and updates the setup summary. |
 | [PROJECT_PROFILE.template.md](.ai-dev-playbook/PROJECT_PROFILE.template.md) | Template for `.ai-dev-playbook/PROJECT_PROFILE.md`, including Unity tooling and Git validation logs. |
 | [GIT_CONVENTIONS.md](.ai-dev-playbook/GIT_CONVENTIONS.md) | Host-agnostic rules for branch naming, commit messages, PR (GitHub) / MR (GitLab) titles and descriptions, developer testing, merging, and cleanup. |
+| [Unity Conventions](.ai-dev-playbook/UNITY_CONVENTIONS.md) | Asset organization, prefab scope, components, imports, loading, optional Addressables and verification. |
 | [UI_WORKFLOW.md](.ai-dev-playbook/UI_WORKFLOW.md) | Independent visual design and implementation phases, required design brief and plan, optional UI workflows, review and handoff. |
 | [Scene Design & Implementation](.ai-dev-playbook/SCENE_WORKFLOW.md) | Scene design, spatial planning, implementation, review and optional studies. |
 | [setup/GIT_SETUP.md](.ai-dev-playbook/setup/GIT_SETUP.md) | Git decisions and focused repository validation. |
 | [setup/PLATFORM_SETUP.md](.ai-dev-playbook/setup/PLATFORM_SETUP.md) | Target platform, hardware, runtime, SDK, applicable engine/UI decisions and Unity tooling checks. |
-
-### Planned Modules
-- `.ai-dev-playbook/UNITY_CONVENTIONS.md` — Folder structure, prefab vs. scene rules, and project hygiene.
 
 ---
 

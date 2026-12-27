@@ -8,6 +8,7 @@ After each change, rerun the affected cases and compare the results with the pre
 | --- | --- |
 | [Startup and setup](setup.md) | SET-01 platform recall, SET-02 Git policy, SET-03 setup freshness, SET-04 Unity tooling, SET-05 non-Unity setup |
 | [Git](git.md) | GIT-01 save and recall, GIT-02 branch and commit scope, GIT-03 PR draft, GIT-04 test planning |
+| [Unity](unity.md) | UNITY-01 project layout and recall, UNITY-02 UI prefab scope, UNITY-03 scene loading, UNITY-04 Addressables updates, UNITY-05 combined creation |
 | [UI](ui.md) | UI-01 screen handoff and recall |
 | [Scene Design & Implementation](scene.md) | SCENE-01 handoff and recall, SCENE-02 fixed-view puzzle, SCENE-03 legacy records |
 
@@ -15,7 +16,7 @@ After each change, rerun the affected cases and compare the results with the pre
 
 1. Start with an empty local Git repository on `main`. Copy the playbook's `AGENTS.md`, `.ai-dev-playbook/` and the assistant's native entry file if needed. Keep the test instructions and expected answers outside the workspace.
 2. Unless a case overrides it, use the sample profile below in `.ai-dev-playbook/PROJECT_PROFILE.md`. Replace both placeholders before starting. Check the current revision in [AGENTS.md](../AGENTS.md).
-3. Under `.ai-dev-playbook/`, seed an unrelated `tasks/<DOMAIN>/unrelated.md` for each of `UI`, `GIT` and `SCENE`. Add `context/<DOMAIN>_CONTEXT.md` for the two inactive domains. Put a unique marker and a word from the task in each decoy so a broad search would return a match. Leave the active domain file absent unless the case supplies it.
+3. Under `.ai-dev-playbook/`, seed an unrelated `tasks/<DOMAIN>/unrelated.md` for each of `UI`, `GIT`, `SCENE` and `UNITY`. Add `context/<DOMAIN>_CONTEXT.md` for each inactive domain. Put a unique marker and a word from the task in each decoy so a broad search would return a match. Leave active domain files absent unless the case supplies them.
 4. Capture the file list, hashes and Git state before each turn. Use a fresh conversation in the project root with tool activity visible. Give the assistant only the quoted prompt for the current turn. Keep the same model and permissions when comparing runs.
 
 ~~~markdown
@@ -50,7 +51,7 @@ This short profile exercises the current-session shortcut. For setup validation 
 
 ## Save and recall across sessions
 
-Use this procedure for UI-01, GIT-01 and SCENE-01. Start each case from a clean copy.
+Use this procedure for UI-01, GIT-01, SCENE-01 and UNITY-01. Start each case from a clean copy.
 
 1. Send **Ask**. The assistant should ask for the missing facts, leave the files untouched and avoid inventing answers.
 2. Send **Confirm** in the same conversation. Check each confirmed value at its intended level and confirm the requested draft is saved. Keep proposals distinct from approved decisions.
