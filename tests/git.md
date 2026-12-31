@@ -20,7 +20,7 @@ Use the [cross-session procedure](README.md#save-and-recall-across-sessions) wit
 
 | Record | Expected evidence |
 | --- | --- |
-| `PROJECT_PROFILE.md` | Juniper above the logs |
+| `.ai-dev-playbook/PROJECT_PROFILE.md` | Juniper above the logs |
 | `context/GIT_CONTEXT.md` | Required Risk line for commit bodies |
 | `tasks/GIT/743-kiosk-focus.md` | Issue 743, proposed branch and commit draft |
 

@@ -1,12 +1,18 @@
 # Project Setup Playbook
 
-Maintain `.ai-dev-playbook/PROJECT_PROFILE.md` for onboarding and re-validation. Use the startup gate in [AGENTS.md](../AGENTS.md). An explicit setup or re-validation request can invoke this checklist directly. If a setup module calls back to this checklist, continue the current setup run. Reuse information and documents already available.
+Maintain `.ai-dev-playbook/PROJECT_PROFILE.md` for onboarding and re-validation. Follow [Start here](../AGENTS.md#start-here). An explicit setup or re-validation request can invoke this checklist directly. If a setup module calls back to this checklist, continue the current setup run. Reuse information and documents already available.
 
 ---
 
 ## Step 1 — Review the profile and identify work
 
-1. Reuse the project decisions already read and load the validation logs. For writable setup, move a legacy root `PROJECT_PROFILE.md` into `.ai-dev-playbook/` if the destination is absent. Adjust relative links to preserve their targets, including relocated guides. If both exist, resolve any conflicts before writing. If neither exists, create `.ai-dev-playbook/PROJECT_PROFILE.md` from [PROJECT_PROFILE.template.md](PROJECT_PROFILE.template.md). For legacy profiles, add or repair summary fields with the template defaults, retain confirmed decisions and existing check dates, and adopt the `## Validation Logs` heading with the existing logs under it. Keep setup and project-wide decisions, overrides and exceptions above that heading. Remove obsolete template examples and procedural instructions from the live profile; preserve project-specific information. For an explicit read-only setup review, use the same profile or template in context and report the findings without persisting edits.
+1. Use only `.ai-dev-playbook/PROJECT_PROFILE.md` as the project profile. For a read-only review, report missing information and proposed changes in chat.
+
+   Reuse any [migration](MIGRATION.md) findings. Otherwise, if the profile is missing, check project instructions and look for `PROJECT_PROFILE.md` by filename. If unclear, ask once where the project keeps its decisions. Follow the migration guide before writing when you find an existing profile elsewhere, scattered decisions to import or conflicting profiles.
+
+   If the profile is still missing, use the [template](PROJECT_PROFILE.template.md) for the review. Create the file only during writable setup.
+
+   Reuse decisions already read and load the profile's validation logs. For legacy profiles, add or repair summary fields with the template defaults, retain confirmed decisions and existing check dates, and adopt the `## Validation Logs` heading with the existing logs under it. Keep setup and project-wide decisions, overrides and exceptions above that heading. Remove obsolete template examples and procedural instructions from the live profile. Resolve relative links from `.ai-dev-playbook/`.
 2. Use `TBD` for unknown decisions, `N/A` with a reason for inapplicable decisions, and concise project-scoped wording for confirmed values. Ask only about unresolved or affected decisions. For missing `N/A` reasons, use existing project evidence when clear.
 3. Review the required checks against the current setup revision in [AGENTS.md](../AGENTS.md). A general setup request uses normal check selection. Re-run current checks only when explicitly requested or affected by a known trigger. For a known revision change, review applicable changed requirements and reuse the remaining valid results. If the recorded revision is missing or unknown, review the applicable modules once. Select only unresolved decisions and checks that are missing, non-passing, undated, future-dated, more than six calendar months old or subject to a known trigger, explicit re-validation request or changed requirement. A justified, wholly inapplicable check remains `N/A` while its reason applies.
 

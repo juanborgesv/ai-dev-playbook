@@ -12,11 +12,11 @@ Instead of re-explaining repository rules and project setup at the start of ever
 
 | Level | Where to look | When to read | Examples |
 |---|---|---|---|
-| Project | `PROJECT_PROFILE.md` above `## Validation Logs` | Every session | Target hardware and exclusions, movement model, Git setup |
+| Project | `.ai-dev-playbook/PROJECT_PROFILE.md` above `## Validation Logs` | Every session | Target hardware and exclusions, movement model, Git setup |
 | Domain | `context/<DOMAIN>_CONTEXT.md` | Only for the relevant workflow | `UI` component rules, `GIT` commit conventions, `SCENE` clearance rules |
 | Task | Existing project document or `tasks/<DOMAIN>/<task-slug>.md` | Only for the named work | Screen brief, issue handoff, scene layout and test evidence |
 
-Check these sources before asking for missing information. During authorized edits, save each confirmed answer once at the level where it applies. Create domain and task records only as needed. Link existing records from the domain file when they live elsewhere. For example, if every scene uses stationary viewing, record that in the profile. Keep shared sightline rules in the scene context and the viewpoint for one forest in its scene brief. During read-only work, flag any unsaved decisions.
+Check these sources before asking for missing information. Follow [Saving project knowledge](AGENTS.md#saving-project-knowledge) for explicit save requests, approved review findings and required setup records. Create domain and task records only as needed. Link existing records from the domain file when they live elsewhere. For example, if every scene uses stationary viewing, record that in the profile. Keep shared sightline rules in the scene context and the viewpoint for one forest in its scene brief. During read-only work, flag any unsaved decisions.
 
 The profile’s setup summary has three fields.
 
@@ -153,7 +153,8 @@ For a puzzle board with a fixed camera, combine fixed viewing and changing state
 | File | Purpose |
 | :--- | :--- |
 | [AGENTS.md](AGENTS.md) | Shared instruction entry point for all coding assistants. Reads the project profile and routes to the relevant guides. |
-| [SETUP_PLAYBOOK.md](.ai-dev-playbook/SETUP_PLAYBOOK.md) | Setup checklist: checks/creates `.ai-dev-playbook/PROJECT_PROFILE.md`, resolves applicable platform and Git decisions, validates the repository with a 6-month policy, and updates the setup summary. |
+| [Migration guide](.ai-dev-playbook/MIGRATION.md) | Adopt the playbook in an existing project, reconcile instructions and verify profile references across sessions. |
+| [SETUP_PLAYBOOK.md](.ai-dev-playbook/SETUP_PLAYBOOK.md) | Review or create the project profile, confirm applicable platform and Git decisions, validate the repository on a six-month schedule and update the setup summary. |
 | [PROJECT_PROFILE.template.md](.ai-dev-playbook/PROJECT_PROFILE.template.md) | Template for `.ai-dev-playbook/PROJECT_PROFILE.md`, including Unity tooling and Git validation logs. |
 | [GIT_CONVENTIONS.md](.ai-dev-playbook/GIT_CONVENTIONS.md) | Host-agnostic rules for branch naming, commit messages, PR (GitHub) / MR (GitLab) titles and descriptions, developer testing, merging, and cleanup. |
 | [Unity Conventions](.ai-dev-playbook/UNITY_CONVENTIONS.md) | Asset organization, prefab scope, components, imports, loading, optional Addressables and verification. |
@@ -166,7 +167,13 @@ For a puzzle board with a fixed camera, combine fixed viewing and changing state
 
 ## Quick Start
 
-### In a new or existing project
+### Adopting the playbook in an existing project
+
+Open the existing project in your assistant and give it access to the playbook folder. Before copying files, ask it to follow the [migration guide](.ai-dev-playbook/MIGRATION.md). The playbook uses one profile at `.ai-dev-playbook/PROJECT_PROFILE.md` in the target project.
+
+> Follow the playbook's `.ai-dev-playbook/MIGRATION.md`. Review this project read-only. Show how you'd merge our instructions, bring existing decisions into the project profile and update affected links and scripts. Show me the plan before editing.
+
+### Starting a new project
 1. Copy `AGENTS.md` and the entire `.ai-dev-playbook/` folder (including `setup/`) to the project root. Include hidden folders when copying. Add only the native entry files your assistants need, using the paths below. Merge existing instructions. Preserve the destination’s README, profile, `context/` and `tasks/` on upgrades. Never import another project’s records.
 2. Open the project root in your AI coding assistant and start a session. The supported entry files lead to `AGENTS.md`, which checks the project profile and runs setup before changes when needed. To configure the project immediately, ask the assistant to follow `AGENTS.md` and run setup.
 3. Answer applicable missing setup questions once (e.g., default branch, issue tracker, Git LFS, PR/MR workflow, platform and hardware). The assistant creates or updates `.ai-dev-playbook/PROJECT_PROFILE.md`, records the applicable validation results and updates the `Setup Summary`.
@@ -177,7 +184,7 @@ Keep the project profile with the consuming project's repository. Keep it concis
 
 The scene guide replaces `ENVIRONMENT_WORKFLOW.md`. Existing `context/ENVIRONMENT_CONTEXT.md` and `tasks/ENVIRONMENT/` records still work. If you rename them to `context/SCENE_CONTEXT.md` and `tasks/SCENE/`, update their links and reconcile overlapping records first.
 
-Update the root `AGENTS.md` and copy the shared guides into `.ai-dev-playbook/`. Move the existing root `PROJECT_PROFILE.md` into that folder, preserving decisions and validation history. If both copies exist, reconcile them before updating either. Verify project-specific links after moving the profile. Once the new paths work, retire the old copies of the playbook guides and setup modules, preserving any unrelated project files.
+Before upgrading, use the [migration guide](.ai-dev-playbook/MIGRATION.md) if the project keeps its profile elsewhere or has competing profiles. Merge updates into the root `AGENTS.md` and update the shared guides in `.ai-dev-playbook/`. Preserve the project's `.ai-dev-playbook/PROJECT_PROFILE.md`, context and tasks. Verify links before retiring old guide copies.
 
 ### Native instruction entry points
 

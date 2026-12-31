@@ -12,7 +12,9 @@ Keep changes traceable by purpose, issue (when used) and verification.
 
 ## 1. Before Starting
 
-Reuse the project profile and startup gate from [AGENTS.md](../AGENTS.md). Apply that gate if starting a Git write operation directly. If setup is already using this guide to install a review template, use only the description template in Section 5 and return to the active setup run.
+For Git setup or validation questions (including Git LFS), follow [Git Setup & Validation](setup/GIT_SETUP.md) and stop here. If setup sent you here for a review template, read only the description template in Section 5 and return to setup.
+
+For Git workflow tasks and reviews, reuse the project profile. If starting a Git write operation directly, follow [Start here](../AGENTS.md#start-here) first.
 
 Use the shared knowledge rules to retrieve and maintain recurring naming, review and integration conventions through `.ai-dev-playbook/context/GIT_CONTEXT.md`. Keep setup policy in the profile. Use the relevant issue, branch, PR/MR or task record for scope, proposed names, verification and exceptions. Check live Git state before claiming execution. Reuse existing artifacts for traceability. Save pending decisions locally when needed. Recording a decision alone never authorizes a commit, push, publication or merge.
 

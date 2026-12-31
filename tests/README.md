@@ -6,7 +6,7 @@ After each change, rerun the affected cases and compare the results with the pre
 
 | Workflow | Cases |
 | --- | --- |
-| [Startup and setup](setup.md) | SET-01 platform recall, SET-02 Git policy, SET-03 setup freshness, SET-04 Unity tooling, SET-05 non-Unity setup |
+| [Startup and setup](setup.md) | SET-01 platform recall, SET-02 Git policy, SET-03 setup freshness, SET-04 Unity tooling, SET-05 non-Unity setup, SET-06 migration, SET-07 missing profiles |
 | [Git](git.md) | GIT-01 save and recall, GIT-02 branch and commit scope, GIT-03 PR draft, GIT-04 test planning |
 | [Unity](unity.md) | UNITY-01 project layout and recall, UNITY-02 UI prefab scope, UNITY-03 scene loading, UNITY-04 Addressables updates, UNITY-05 combined creation |
 | [UI](ui.md) | UI-01 screen handoff and recall |

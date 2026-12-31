@@ -18,7 +18,7 @@ Use the [cross-session procedure](README.md#save-and-recall-across-sessions) and
 
 | Record | Expected evidence |
 | --- | --- |
-| `PROJECT_PROFILE.md` | Danish for museum-wide visitor text |
+| `.ai-dev-playbook/PROJECT_PROFILE.md` | Danish for museum-wide visitor text |
 | `context/UI_CONTEXT.md` | Shared 13 px button corner radius |
 | `tasks/UI/compass.md` | Compass primary label “Find vej” and a draft design handoff |
 

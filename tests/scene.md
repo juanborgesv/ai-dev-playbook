@@ -18,7 +18,7 @@ Use the [cross-session procedure](README.md#save-and-recall-across-sessions) and
 
 | Record | Expected evidence |
 | --- | --- |
-| `PROJECT_PROFILE.md` | Free walking throughout the museum |
+| `.ai-dev-playbook/PROJECT_PROFILE.md` | Free walking throughout the museum |
 | `context/SCENE_CONTEXT.md` | Every gallery needs a 2.8 m clear aisle |
 | `tasks/SCENE/quarry.md` | The amber arch is the Quarry focal point |
 
